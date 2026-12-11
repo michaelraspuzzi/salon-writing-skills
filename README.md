@@ -35,13 +35,13 @@ The skills are plain Markdown, so any agent that can read files and spawn sub-ag
 
 ## Worked example
 
-[`examples/ai-cancer-salon/`](examples/ai-cancer-salon/) has the real inputs:
+[`examples/ai-cancer-salon/`](examples/ai-cancer-salon/) is from [**AI for Bio Founders: Why hasn't AI cured cancer yet?**](https://luma.com/r7sud2q5), a dinner salon in San Francisco on Oct 14, 2026, with Dr. eMalick Njie of Ecotone.ai. It has the real inputs and outputs:
 - [`papers.md`](examples/ai-cancer-salon/papers.md): the 26 readings guests sent in, with links and access status
 - [`claims/`](examples/ai-cancer-salon/claims/): the extracted claims for each one
 - [`BRIEF.md`](examples/ai-cancer-salon/BRIEF.md): the shared brief the style agents wrote from
 - [`PROCESS.md`](examples/ai-cancer-salon/PROCESS.md): what actually happened, step by step, including the feedback rounds
-
-Result: [the published pre-read](https://michaelraspuzzi.github.io/memos/salons/ai-cancer-salon.html).
+- [`output/ai-cancer-salon.html`](examples/ai-cancer-salon/output/ai-cancer-salon.html): the final Tim Urban-style pre-read ([live page](https://michaelraspuzzi.github.io/memos/salons/ai-cancer-salon.html))
+- [`output/why-ai-hasnt-cured-cancer-memo.html`](examples/ai-cancer-salon/output/why-ai-hasnt-cured-cancer-memo.html): the shorter CEO-memo version of the same argument
 
 Claims files are paraphrased notes written by agents. Check them against the original sources before citing them.
 

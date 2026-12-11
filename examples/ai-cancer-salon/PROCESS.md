@@ -1,6 +1,8 @@
 # How the cancer salon pre-read was made
 
-Reconstructed from the agent chat (Claude Code, Oct 12-13, 2026). About 4 hours from guest list to published page.
+Event: [AI for Bio Founders: Why hasn't AI cured cancer yet? with Dr. eMalick Njie of Ecotone.ai](https://luma.com/r7sud2q5), Oct 14, 2026, San Francisco.
+
+Reconstructed from the agent chat (Claude Code, Oct 12-13, 2026). About 4 hours from guest list to published page. The results are in [`output/`](output/): the final pre-read and the shorter memo version.
 
 ## 1. Extract claims (about 1.5 hours)
 

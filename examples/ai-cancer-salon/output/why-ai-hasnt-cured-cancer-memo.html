@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI Hasn't Cured Cancer</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .tablewrap { overflow-x: auto; }
+  .summary ul { margin: 6px 0 0; padding-left: 18px; }
+  .summary li { margin: 0 0 8px; }
+  figure.chart { margin: 20px 0 24px; }
+  figure.chart svg { display: block; width: 100%; max-width: 100%; height: auto; }
+  .chart text { fill: var(--ink); font: 12px ui-monospace, "SF Mono", Menlo, monospace; }
+  .chart .lbl { fill: var(--muted); }
+  .chart .bar { fill: var(--ink); }
+  .chart .bar.dim { fill: var(--muted); opacity: .55; }
+  .chart .axis { stroke: var(--line); stroke-width: 1; }
+  .chart .ttl { font-weight: 600; font-size: 13px; fill: var(--ink); }
+  .footnotes ul { padding-left: 20px; margin: 8px 0 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } table.data { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Memo · AI for Bio Founders Salon</p>
+  <h1>AI got very good at the parts of cancer research that were never the bottleneck</h1>
+  <p class="subtitle">A pre-read for "Why hasn't AI cured cancer yet?" with Dr. eMalick Njie of Ecotone.ai, built from the readings our guests picked</p>
+  <p class="meta">October 12, 2026 · Matt · Memo Writer · 7 min read</p>
+
+  <div class="point summary">
+    <h2>The CEO Summary</h2>
+    <ul>
+      <li><b>The models work.</b> AI now predicts protein complexes, designs antibodies from scratch and scores all nine billion possible single-letter changes in the human genome.</li>
+      <li><b>The clinic hasn't moved.</b> A 16-author review in Nature Reviews Drug Discovery calls AI's clinical impact "disappointingly limited". More than 90% of drugs entering trials still fail, mostly because the mechanism was wrong.<sup><a href="#fn1" id="r1">1</a></sup><sup><a href="#fn2" id="r2">2</a></sup></li>
+      <li><b>AI is searching under the streetlight.</b> The biggest saving per approved drug comes from fewer phase II efficacy failures, but most AI effort goes into early hit-finding, where the clean data happens to be.</li>
+      <li><b>What does move the odds is causal, patient-level biology.</b> Targets backed by human genetics succeed about 2.6x more often, and trials that select patients by biomarker cost about half as much per approval.</li>
+      <li><b>That is Ecotone's bet.</b> It is building the causal-genetics layer, starting with rare disease and genome processing at under $1 of compute per genome. Tonight's question is how far that layer reaches into cancer.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>A founder with every tool still needed humans to save him</h2>
+    <p>In 2024, GitLab cofounder Sid Sijbrandij's bone cancer came back. He had been through surgery, radiation and chemotherapy, and he didn't qualify for any trial. His doctors had run out of options. So he went "founder mode": he ran every diagnostic he could get and tried more than ten therapies in parallel, all tracked in a care document that passed 1,000 pages in 2025 alone.<sup><a href="#fn3" id="r3">3</a></sup></p>
+    <p>The turn came from data. Single-cell sequencing showed his tumor cells over-expressing a fibroblast marker called FAP. That pointed to an experimental FAP-targeted radioligand in Germany, which shrank the tumor enough to operate. Afterward, T cells made up 89% of the immune cells in the tumor, up from 19%. He is now in remission.</p>
+    <p>Notice what did the work. Human computational biologists analyzed the data, not AI. The hardest obstacles were plumbing. Hospitals store tissue in formalin blocks that destroy RNA. The FDA cleared five expanded-access requests within 48 hours each, while hospital review boards acted as a "vetocracy". In Sid's words, it costs about $1B to approve a drug and about $1M to dose one person with a personalized therapy.</p>
+    <p class="implication">If a billionaire with a full-time team couldn't hand his cancer to AI, the problem isn't model access.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Meanwhile, the models got genuinely good</h2>
+    <p>AlphaFold 3 predicts how proteins, DNA and drugs fit together and beats classical docking.<sup><a href="#fn4" id="r4">4</a></sup> David Baker's lab designed antibodies from scratch against chosen targets, and cryo-EM confirmed the designed poses to about 1 Å.<sup><a href="#fn5" id="r5">5</a></sup> DeepMind's AlphaGenome Atlas scores every possible single-letter change in the human genome. In a rare-disease cohort it put the causal variant in its top 50 for 29.5% of cases, versus 12.5% for the standard tool.<sup><a href="#fn6" id="r6">6</a></sup></p>
+    <p>Yet the clinic barely registered it. Bender, Scannell and colleagues find most assets at AI-first companies still preclinical, with very few in phase III.<sup><a href="#fn1">1</a></sup> Industry is placing fewer new bets, not more:</p>
+    <figure class="chart">
+      <svg viewBox="0 0 560 130" role="img" aria-label="New drug targets advanced by industry per year fell from about 100 in 2015 to about 30 in 2024">
+        <text class="ttl" x="0" y="16">Novel drug targets advanced by industry, per year</text>
+        <text x="0" y="52">2015</text>
+        <rect class="bar dim" x="52" y="38" width="400" height="22"/>
+        <text x="460" y="54">~100</text>
+        <text x="0" y="92">2024</text>
+        <rect class="bar" x="52" y="78" width="120" height="22"/>
+        <text x="180" y="94">~30</text>
+        <text class="lbl" x="0" y="124">Source: Koller, a16z, 2026. Meanwhile 38 targets each have 50+ programs.</text>
+      </svg>
+    </figure>
+    <p class="implication">Better maps of molecules have not produced more, or better, places to aim them.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>The keys are lost in phase II, and AI is searching under the streetlight</h2>
+    <p>Daphne Koller splits drug discovery into three steps: disease to mechanism, mechanism to molecule, and molecule to patient. AI has sped up the last two. The first is where trials die.<sup><a href="#fn2">2</a></sup> Bender's cost model agrees. A 20% improvement saves the most money per approved drug at phase II, the first test of whether a drug works in patients. Yet most AI effort sits in preclinical hit-finding, which the authors compare to looking for your keys under the streetlight because that's where the light is.<sup><a href="#fn1">1</a></sup></p>
+    <p>Two inputs do change the odds, and both are about knowing the right biology in the right patients:</p>
+    <figure class="chart">
+      <svg viewBox="0 0 560 210" role="img" aria-label="Targets with human genetic support are about 2.6 times more likely to succeed; biomarker-stratified projects cost about half as much per launch">
+        <text class="ttl" x="0" y="16">Relative clinical success</text>
+        <text x="0" y="48">No genetic support</text>
+        <rect class="bar dim" x="170" y="34" width="120" height="20"/>
+        <text x="298" y="49">1.0x</text>
+        <text x="0" y="80">Genetic support</text>
+        <rect class="bar" x="170" y="66" width="312" height="20"/>
+        <text x="490" y="81">~2.6x</text>
+        <text class="ttl" x="0" y="122">Relative cost per approved drug</text>
+        <text x="0" y="154">No patient biomarker</text>
+        <rect class="bar dim" x="170" y="140" width="240" height="20"/>
+        <text x="418" y="155">1.0x</text>
+        <text x="0" y="186">Biomarker-stratified</text>
+        <rect class="bar" x="170" y="172" width="132" height="20"/>
+        <text x="310" y="187">~0.55x</text>
+        <text class="lbl" x="0" y="206">Source: Bender et al., NRDD 2026 (Table 1, Fig. 1b).</text>
+      </svg>
+    </figure>
+    <p>Glioblastoma shows the cost of skipping that step. Survival is still about 15 months, and a 2017 checkpoint-inhibitor trial failed after enrolling patients regardless of their tumor's molecular profile.<sup><a href="#fn7" id="r7">7</a></sup> The guest readings show the same gap at every step where AI meets real patients or real biology:</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>Claim</th><th>What the evidence says</th></tr>
+      <tr><td>Foundation models predict how cells respond to perturbation</td><td>None of 7 deep models beat a simple additive or linear baseline, on four cancer cell-line datasets.<sup><a href="#fn8" id="r8">8</a></sup></td></tr>
+      <tr><td>AI can forecast which trials succeed</td><td>Phase III approval prediction reaches ROC-AUC 0.73. Predicting <em>why</em> trials fail is near chance.<sup><a href="#fn9" id="r9">9</a></sup></td></tr>
+      <tr><td>De novo antibody design is solved</td><td>Hit rates were 0 to 2% per target, and starting binders needed about 100x maturation in the lab.<sup><a href="#fn5">5</a></sup></td></tr>
+      <tr><td>Strong binding makes a good drug</td><td>Flory's dynamics model caught a &gt;200x potency cliff that FEP+ called 2x. There are more than a million known ligands and about a thousand marketed drugs.<sup><a href="#fn10" id="r10">10</a></sup></td></tr>
+    </table></div>
+    <p class="implication">The binding constraint is knowing which mechanism matters in which patient.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Scale alone won't fix it, because biology has no fast scoreboard</h2>
+    <p>The bull case leans on Rich Sutton's Bitter Lesson: general methods scaled with compute eventually beat hand-built expertise.<sup><a href="#fn11" id="r11">11</a></sup> But chess and speech gave instant feedback. Michael Hla's Pro-1 shows scaling works when a simulator scores each attempt, in his case a Rosetta stability score. No simulator scores whether a patient lives.<sup><a href="#fn12" id="r12">12</a></sup> On Benchling's wet-lab benchmark the best model, Opus 5, solves 59% of real protocol-troubleshooting tasks, because the literature records clean results and not the failures.<sup><a href="#fn13" id="r13">13</a></sup></p>
+    <p>Agents help the computational half. Stanford's Paper2Agent answered 91% of test questions, versus 80% for Claude Code with Sonnet 4 alone, though a quarter of the papers couldn't be converted at all.<sup><a href="#fn14" id="r14">14</a></sup> And structure beats size: GPN-Star, a 200M-parameter genome model that builds evolutionary trees into its design, matched or beat far larger models on 8 GPUs.<sup><a href="#fn15" id="r15">15</a></sup></p>
+    <p class="implication">The scarce input is causal, human-relevant data with a feedback loop attached.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>The bet: build the causal map first</h2>
+    <p>The money and tools are moving toward that layer. UCLA's bioprinted-organoid platform uses AI to track hundreds of drugs against a patient's own tumor cells.<sup><a href="#fn16" id="r16">16</a></sup> SPARXS measured the kinetics of 4,096 DNA sequences in a single sequencing run.<sup><a href="#fn17" id="r17">17</a></sup> The Genesis Mission has more than $5B in federal commitments, including a pediatric cancer challenge, and ARPA-H's RAPID program has about $83M in awards under way to build rare-disease datasets.<sup><a href="#fn18" id="r18">18</a></sup><sup><a href="#fn19" id="r19">19</a></sup></p>
+    <p>Ecotone argues that causal genetic mechanisms are the missing infrastructure layer for medicine, and Bender's 2.6x figure is the strongest outside evidence for that bet. The company starts with about 10,000 rare genetic diseases, where one faulty DNA letter can explain a disease, and says its dnaSORA model can map disease regions from dozens of genomes rather than thousands.<sup><a href="#fn20" id="r20">20</a></sup> Its latest paper attacks the cost of the data floor:</p>
+    <figure class="chart">
+      <svg viewBox="0 0 560 190" role="img" aria-label="Cost to process one 30x human genome: about $121 vendor quote, $17.37 CPU on-demand, $9.62 GPU on-demand, $0.96 GPU spot">
+        <text class="ttl" x="0" y="16">Cost to process one 30x human genome (USD)</text>
+        <text x="0" y="48">Vendor quote (avg.)</text>
+        <rect class="bar dim" x="170" y="34" width="320" height="20"/>
+        <text x="498" y="49">~$121</text>
+        <text x="0" y="80">CPU, on-demand</text>
+        <rect class="bar dim" x="170" y="66" width="46" height="20"/>
+        <text x="224" y="81">$17.37</text>
+        <text x="0" y="112">GPU, on-demand</text>
+        <rect class="bar dim" x="170" y="98" width="25" height="20"/>
+        <text x="203" y="113">$9.62</text>
+        <text x="0" y="144">GPU, spot (Ecotone)</text>
+        <rect class="bar" x="170" y="130" width="3" height="20"/>
+        <text x="181" y="145">$0.96 · ~35 min</text>
+        <text class="lbl" x="0" y="182">Source: Walsh &amp; Njie, bioRxiv 2026. Vendor price vs. compute-only cost.</text>
+      </svg>
+    </figure>
+    <p>At $0.96 a genome, raw reads can be kept and reanalyzed every time models improve. Across 60 diverse genomes, unique variant sites passed 30M and were still climbing, so most human variation, especially outside European ancestry, hasn't been sampled yet.<sup><a href="#fn21" id="r21">21</a></sup> DeepMind's atlas now gives variant scores away for free. That leaves causal evidence as the valuable layer.</p>
+    <p class="implication">If causal genetics works anywhere first, it will be rare disease. Tonight's question is how far it reaches into cancer, which is somatic, evolving and different in every patient.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>AI hasn't cured cancer because it has been aimed at the steps that are cheap to verify, not at phase II and patient selection, where drugs actually fail. Three questions for the room. What is your proxy for clinical benefit that you can iterate on weekly? What data do you generate that a frontier lab can't download? And for eMalick: what experiment would prove that a model found a cause, not a correlation?</p>
+  </div>
+
+  <div class="footnotes">
+    <ol>
+      <li id="fn1">Bender, Thomas, Scannell, Shaywitz et al., <a href="https://doi.org/10.1038/s41573-026-01496-2">"Artificial intelligence in drug discovery: what it is, where we stand and the path forward"</a>, Nat Rev Drug Discov, Aug 2026. Fig. 1 and Table 1; 2.6x figure from Minikel et al. 2024. Recommended by Natalie Saadeh. <a href="#r1">↩</a></li>
+      <li id="fn2">Daphne Koller, <a href="https://www.a16z.news/p/drug-discovery-has-no-magic-wands">"Drug Discovery Has No Magic Wands"</a>, a16z, Aug 3 2026. Recommended by Robert H Lee. <a href="#r2">↩</a></li>
+      <li id="fn3">Elliot Hershberg, <a href="https://centuryofbio.com/p/sid">"Going Founder Mode On Cancer"</a>, The Century of Biology, Jan 18 2026. Recommended by Greg Thouvenin. <a href="#r3">↩</a></li>
+      <li id="fn4">Abramson et al., <a href="https://www.nature.com/articles/s41586-024-07487-w">"Accurate structure prediction of biomolecular interactions with AlphaFold 3"</a>, Nature, May 2024. Recommended by Mariia Kulikovskaia. <a href="#r4">↩</a></li>
+      <li id="fn5">Bennett, Watson … Baker, <a href="https://www.nature.com/articles/s41586-025-09721-5">"Atomically accurate de novo design of antibodies with RFdiffusion"</a>, Nature, Nov 2025. Recommended by Karthik Shastry. <a href="#r5">↩</a></li>
+      <li id="fn6">Ewen Callaway, <a href="https://www.nature.com/articles/d41586-026-02835-4">"DeepMind's new genome 'atlas' charts effects of all nine billion human gene mutations"</a>, Nature, Sep 9 2026, recommended by Daniel Ford; primary paper: Cheng et al., <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/alphagenome-atlas.pdf">"AlphaGenome Atlas"</a>, preprint, 2026 (GREGoR rare-disease cohort; not peer reviewed). <a href="#r6">↩</a></li>
+      <li id="fn7">Karen Hopkin, <a href="https://www.brainfacts.org/diseases-and-disorders/cancer/2019/a-history-of-the-classification-of-glioma-brain-tumors-100919">"A History of the Classification of Glioma Brain Tumors"</a>, BrainFacts/SfN, Oct 2019. BrainFacts pick for Yuni Park. <a href="#r7">↩</a></li>
+      <li id="fn8">Ahlmann-Eltze, Huber &amp; Anders, <a href="https://www.nature.com/articles/s41592-025-02772-6">"Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines"</a>, Nature Methods, Aug 2025. Recommended by Clayton Rabideau. <a href="#r8">↩</a></li>
+      <li id="fn9">Chen, Hu … Fu, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12475113/">"TrialBench: Multi-Modal AI-Ready Datasets for Clinical Trial Prediction"</a>, Scientific Data, Sep 2025. Recommended by Sebastian De Beurs. <a href="#r9">↩</a></li>
+      <li id="fn10">Winnie Luo, <a href="https://florynotes.substack.com/p/can-we-design-drugs-backwards">"Can we design drugs backwards?"</a>, Flory Notes, Oct 7 2026 (company-reported, retrospective test), recommended by Winnie Luo; ligand counts from Bender et al., Box 1. <a href="#r10">↩</a></li>
+      <li id="fn11">Rich Sutton, <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">"The Bitter Lesson"</a>, Mar 13 2019. Recommended by Amit Kiran Rege. <a href="#r11">↩</a></li>
+      <li id="fn12">Michael Hla, <a href="https://michaelhla.com/blog/pro1.html">"Pro-1"</a>, Mar 2025. Recommended by Jonathan Michaux. <a href="#r12">↩</a></li>
+      <li id="fn13">Ashu Singhal, <a href="https://www.benchling.com/blog/can-llms-work-in-the-wet-lab">"Can LLMs work in the wet lab?"</a>, Benchling, Aug 13 2026 (vendor benchmark). Recommended by Ian Hsu. <a href="#r13">↩</a></li>
+      <li id="fn14">Miao, Davis, Zhang, Pritchard &amp; Zou, <a href="https://www.nature.com/articles/s41586-026-11044-y">"Reimagining research papers as interactive and reliable AI agents"</a> (Paper2Agent), Nature, Sep 16 2026. Recommended by Carolina Garcia Rizo. <a href="#r14">↩</a></li>
+      <li id="fn15">Ye, Benegas … Song, <a href="https://www.nature.com/articles/s41586-026-11005-5">"Predicting genome-wide functional constraints with GPN-Star"</a>, Nature, Sep 9 2026. Recommended by Miyu Horiuchi. <a href="#r15">↩</a></li>
+      <li id="fn16">UCLA Health, <a href="https://www.uclahealth.org/news/release/new-ai-powered-platform-helps-researchers-find-promising">"New AI-powered platform helps researchers find promising cancer therapies faster"</a>, Jun 22 2026 (Nature Protocols). Recommended by Geetika Kapoor. <a href="#r16">↩</a></li>
+      <li id="fn17">Severins … Joo, <a href="https://doi.org/10.1126/science.adn5968">"Single-molecule structural and kinetic studies across sequence space"</a>, Science 385:898-904, Aug 2024. Recommended by Naveen Kumar. <a href="#r17">↩</a></li>
+      <li id="fn18">White House, <a href="https://www.whitehouse.gov/releases/2026/07/45502/">Genesis Mission update</a>, Jul 22 2026; DOE, <a href="https://www.energy.gov/documents/genesis-mission-national-science-technology-challenges">National Science &amp; Technology Challenges</a>. Recommended by Christian van der Woude. <a href="#r18">↩</a></li>
+      <li id="fn19">ARPA-H, <a href="https://origin.arpa-h.gov/explore-funding/awards?activity=368">RAPID program awards</a> (UNC, Sage Bionetworks, FDNA, Probably Genetic), Sep 2026. Recommended by Anna T. <a href="#r19">↩</a></li>
+      <li id="fn20"><a href="https://ecotone.ai">Ecotone AI</a>, company site; Koreniuk &amp; Njie, <a href="https://www.biorxiv.org/content/10.1101/2025.01.27.633223v1">"dnaSORA: A Unified Diffusion Transformer for DNA point clouds"</a>, bioRxiv, Jan 2025 (company claims, not peer reviewed). <a href="#r20">↩</a></li>
+      <li id="fn21">Walsh &amp; Njie, <a href="https://www.biorxiv.org/content/10.64898/2026.02.02.703356v2.full">"Embarrassingly_FASTA: Enabling Recomputable, Population-Scale Pangenomics…"</a>, bioRxiv, Feb 2026. The $121 vs $0.96 comparison sets vendor prices against compute-only cost. Recommended by eMalick Njie. <a href="#r21">↩</a></li>
+    </ol>
+  </div>
+
+  <div class="footnotes">
+    <p><b>More from the room.</b> Other guest picks, adjacent to tonight's question:</p>
+    <ul>
+      <li>Ruxandra Teslo, <a href="https://www.writingruxandrabio.com/p/why-havent-biologists-cured-cancer">"Why haven't biologists cured cancer?"</a>, cited in Hershberg's essay and asking tonight's question about biologists.</li>
+      <li>Alsalloum et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11342927/">"Digital Twins of Biological Systems: A Narrative Review"</a>, IEEE OJEMB, 2024. Most published "twins" lack a live data link to the patient. Recommended by Vani Gupta.</li>
+      <li>su2ie, <a href="https://latentdrift.substack.com/p/10000-lives-a-dataset-of-how-human">"10,000 Lives: A Dataset of How Human Lives Unfold"</a>, Latent Drift, Sep 2026. A proposal for dense longitudinal outcome data. Recommended by Suzie Antal.</li>
+      <li>Li Lei, <a href="https://lilei4409.blogspot.com/">"From Genomics to AI Biology"</a> (Series 3: why AI biology needs better evaluation; Series 4: can AI become a scientist?), 2026. Recommended by Mihir Pershad.</li>
+      <li>Shahrestanaki et al., <a href="https://link.springer.com/article/10.1186/s12913-023-09458-9">"Patient safety in home health care: a grounded theory study"</a>, BMC Health Services Research, 2023. Foresight-based care is the human workflow that preventive AI has to fit into. Recommended by Lesley Ray.</li>
+      <li>CareNX, <a href="https://youtu.be/ytk09OQYxVc">"SindiColpo Brief Introduction"</a>, a low-cost AI colposcope for cervical cancer screening. Recommended by Aditya Kulkarni.</li>
+      <li>framejs, <a href="https://framejs.app/j/019f29d58a0e76b1b859e9e2cf03c384">"Linked-views protein explorer"</a>, an example of shareable, citable interactive science artifacts. Recommended by Dion Whitehead.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
